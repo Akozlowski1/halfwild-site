@@ -207,17 +207,12 @@ def build():
                 f'{prevnext(posts, i, lambda o: long_date(o["published"]))}</article>')
         write(p['url'], layout(p['title'], body, p['url'], '/', description=p.get('excerpt'), image=p.get('image')))
 
-    # category pages: banner with the intro overlaid at left, then a three-column summary grid
+    # category pages: banner with the intro overlaid at left, then the same two-column card grid as the home page
     for cat, url in CFG['category_pages'].items():
         pg = pages.get(url, {'title': cat, 'html': f'<h1>{E(cat)}</h1>'})
         items = [p for p in posts if cat in (p.get('categories') or [])]
-        cards = ''.join(
-            f'<article class="sum">' + (f'<a class="sum-thumb" href="{p["url"]}"><img src="{p["image"]}" alt="" loading="lazy"></a>' if p.get('image') else '') +
-            f'<h2 class="sum-title"><a href="{p["url"]}">{E(p["title"])}</a></h2>' +
-            (f'<p class="sum-excerpt">{E(p["excerpt"])}</p>' if p.get('excerpt') else '') +
-            f'<p class="sum-date">{long_date(p["published"])}</p></article>' for p in items)
         hero = f'<section class="cat-hero" style="background-image:url(\'{E(pg.get("banner") or ASSETS["banner"])}\')"><div class="cat-intro">{pg["html"]}</div></section>'
-        body = hero + (f'<section class="sumgrid">{cards}</section>' if cards else '<section class="sumgrid empty"></section>')
+        body = hero + (grid(items) if items else '<section class="grid empty"></section>')
         write(url, layout(pg['title'], body, url, url, description=pg.get('description'), hero=True))
 
     # events list
