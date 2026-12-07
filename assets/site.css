@@ -32,6 +32,8 @@ time,.meta,.byline{font-family:var(--meta);font-weight:300}
 .nav .folder ul{display:none;position:absolute;top:100%;left:-14px;padding:12px 14px;background:rgba(30,30,30,.96);min-width:230px}
 .nav .folder:hover ul,.nav .folder:focus-within ul{display:block}
 .nav .folder li{padding:5px 0}
+/* the last menu item's dropdown opens leftwards so it stays on screen */
+.nav>ul>li.folder:last-child ul{left:auto;right:-14px;text-align:right}
 .burger{display:none}
 .no-banner main{padding-top:20px}
 
